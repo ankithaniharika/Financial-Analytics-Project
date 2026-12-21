@@ -30,6 +30,22 @@ st.set_page_config(
     layout="wide"
 )
 st.markdown("""
+/* Improve text visibility */
+.stApp, .stApp p, .stApp label,
+.stApp span, .stApp h1, .stApp h2,
+.stApp h3, [data-testid="stSidebar"] {
+    color: #F1F5F9 !important;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stCaptionContainer"] {
+    color: #E2E8F0 !important;
+}
+
+[data-testid="stTabs"] button {
+    color: #F1F5F9 !important;
+}
 <style>
     .stApp {
         background-color: #0b1120;
