@@ -29,6 +29,26 @@ st.set_page_config(
     page_icon="🏦",
     layout="wide"
 )
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #0b1120;
+        color: #e5e7eb;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #111827;
+    }
+    [data-testid="stMetric"] {
+        background-color: #172033;
+        border: 1px solid #263449;
+        padding: 15px;
+        border-radius: 10px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        color: #cbd5e1;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 logo_path = Path(__file__).parent / "assets" / "BankScope Financial Analytics Logo.png"
 
