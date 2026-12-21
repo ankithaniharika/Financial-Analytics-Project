@@ -31,39 +31,34 @@ st.set_page_config(
 )
 st.markdown("""
 <style>
-/* Improve text visibility */
-.stApp, .stApp p, .stApp label,
-.stApp span, .stApp h1, .stApp h2,
-.stApp h3, [data-testid="stSidebar"] {
-    color: #F1F5F9 !important;
+.stApp {
+    background-color: #0b1120;
+    color: #f1f5f9;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #111827;
+}
+
+h1, h2, h3, p, label, span {
+    color: #f1f5f9;
+}
+
+[data-testid="stMetric"] {
+    background-color: #172033;
+    border: 1px solid #263449;
+    padding: 15px;
+    border-radius: 10px;
 }
 
 [data-testid="stMetricLabel"],
-[data-testid="stMetricValue"],
-[data-testid="stCaptionContainer"] {
-    color: #E2E8F0 !important;
+[data-testid="stMetricValue"] {
+    color: #f1f5f9 !important;
 }
 
-[data-testid="stTabs"] button {
-    color: #F1F5F9 !important;
+.stTabs button {
+    color: #f1f5f9 !important;
 }
-<style>
-    .stApp {
-        background-color: #0b1120;
-        color: #e5e7eb;
-    }
-    [data-testid="stSidebar"] {
-        background-color: #111827;
-    }
-    [data-testid="stMetric"] {
-        background-color: #172033;
-        border: 1px solid #263449;
-        padding: 15px;
-        border-radius: 10px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        color: #cbd5e1;
-    }
 </style>
 """, unsafe_allow_html=True)
 
