@@ -304,3 +304,30 @@ with trading_tab:
 
 st.divider()
 st.caption("Data source: Yahoo Finance. Prices are auto-adjusted. Results are historical analysis outputs, not investment recommendations.")
+with comparison_tab:
+    st.header("Four-Bank Performance Comparison")
+
+    comparison_returns = prices.pct_change().dropna()
+
+    comparison = pd.DataFrame({
+        "Total Return (%)": (
+            (prices.iloc[-1] / prices.iloc[0] - 1) * 100
+        ),
+        "Annualised Volatility (%)": (
+            comparison_returns.std() * np.sqrt(252) * 100
+        ),
+        "Annualised Return (%)": (
+            comparison_returns.mean() * 252 * 100
+        )
+    })
+
+    st.dataframe(
+        comparison.round(2),
+        use_container_width=True
+    )
+
+    st.subheader("Adjusted Price Comparison")
+    st.line_chart(prices, use_container_width=True)
+
+    st.subheader("Daily Returns")
+    st.line_chart(comparison_returns, use_container_width=True)
