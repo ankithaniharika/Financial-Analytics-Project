@@ -1,6 +1,7 @@
 import io
 import warnings
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -23,10 +24,25 @@ BANKS = {
 TRADING_DAYS = 252
 RISK_FREE_RATE = 0.07
 
-st.set_page_config(page_title="Four Bank Financial Analytics", page_icon="📊", layout="wide")
-st.title("Four-Bank Financial Analytics Dashboard")
+st.set_page_config(
+    page_title="BankScope",
+    page_icon="🏦",
+    layout="wide"
+)
+
+logo_path = Path(__file__).parent / "assets" / "BankScope Financial Analytics Logo.png"
+
+if logo_path.exists():
+    st.image(str(logo_path), width=450)
+
+st.title("BankScope")
+st.subheader("Financial Analytics & Intelligence Platform")
 st.caption("Portfolio Optimisation • ARDL Model • Algorithmic Trading")
-st.markdown("Analysis of Axis Bank, IDFC First Bank, Kotak Mahindra Bank and ICICI Bank using Yahoo Finance adjusted daily prices.")
+
+st.markdown(
+    "Analysis of Axis Bank, IDFC First Bank, Kotak Mahindra Bank and "
+    "ICICI Bank using Yahoo Finance adjusted daily prices."
+)
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def download_prices():
