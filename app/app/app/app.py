@@ -125,8 +125,31 @@ prices_long = prices.reset_index().melt(id_vars=prices.index.name or "Date", var
 # Normalise the date column name returned by reset_index.
 prices_long = prices_long.rename(columns={prices_long.columns[0]: "Date"})
 
-portfolio_tab, ardl_tab, trading_tab = st.tabs(["Portfolio Optimisation", "ARDL Model", "Algorithmic Trading"])
+overview_tab, portfolio_tab, ardl_tab, trading_tab, comparison_tab = st.tabs([
+    "Overview",
+    "Portfolio Optimisation",
+    "ARDL Model",
+    "Algorithmic Trading",
+    "Bank Comparison"
+])
+with overview_tab:
+    st.header("BankScope Overview")
 
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Banks Covered", len(prices.columns))
+    col2.metric("Trading Days", len(prices))
+    col3.metric("Data Period", f"{prices.index[0].year}–{prices.index[-1].year}")
+
+    st.subheader("Latest Adjusted Stock Prices")
+    st.dataframe(
+        prices.iloc[-1].rename("Latest Price").to_frame(),
+        use_container_width=True
+    )
+
+    st.subheader("Stock Price Trends")
+    st.line_chart(prices, use_container_width=True)
+    
 with portfolio_tab:
     st.header("Portfolio Optimisation")
     st.write("Long-only portfolio simulation using 5,000 randomly generated weight combinations (seed = 42), consistent with the project notebook.")
