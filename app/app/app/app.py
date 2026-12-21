@@ -30,6 +30,7 @@ st.set_page_config(
     layout="wide"
 )
 st.markdown("""
+<style>
 /* Improve text visibility */
 .stApp, .stApp p, .stApp label,
 .stApp span, .stApp h1, .stApp h2,
