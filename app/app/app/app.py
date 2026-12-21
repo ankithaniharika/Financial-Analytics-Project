@@ -156,43 +156,43 @@ with portfolio_tab:
     returns = np.log(prices / prices.shift(1)).dropna()
     mean_returns = returns.mean() * TRADING_DAYS
     cov_matrix = returns.cov() * TRADING_DAYS
-    # Portfolio risk metrics
-        portfolio_daily_returns = returns.mean(axis=1)
+# Portfolio risk metrics
+    portfolio_daily_returns = returns.mean(axis=1)
 
-        var_90 = np.percentile(portfolio_daily_returns, 10)
-        var_95 = np.percentile(portfolio_daily_returns, 5)
-        var_99 = np.percentile(portfolio_daily_returns, 1)
+    var_90 = np.percentile(portfolio_daily_returns, 10)
+    var_95 = np.percentile(portfolio_daily_returns, 5)
+    var_99 = np.percentile(portfolio_daily_returns, 1)
 
-        es_90 = portfolio_daily_returns[
-            portfolio_daily_returns <= var_90
-        ].mean()
+    es_90 = portfolio_daily_returns[
+        portfolio_daily_returns <= var_90
+    ].mean()
 
-        es_95 = portfolio_daily_returns[
-            portfolio_daily_returns <= var_95
-        ].mean()
+    es_95 = portfolio_daily_returns[
+        portfolio_daily_returns <= var_95
+    ].mean()
 
-        es_99 = portfolio_daily_returns[
-            portfolio_daily_returns <= var_99
-        ].mean()
+    es_99 = portfolio_daily_returns[
+        portfolio_daily_returns <= var_99
+    ].mean()
 
-        downside = portfolio_daily_returns[
-            portfolio_daily_returns < 0
-        ]
+    downside = portfolio_daily_returns[
+        portfolio_daily_returns < 0
+    ]
 
-        sortino = (
-            portfolio_daily_returns.mean() * 252
-        ) / (downside.std() * np.sqrt(252))
+    sortino = (
+        portfolio_daily_returns.mean() * 252
+    ) / (downside.std() * np.sqrt(252))
 
-        st.subheader("Portfolio Risk Metrics")
+    st.subheader("Portfolio Risk Metrics")
 
-        risk_metrics = pd.DataFrame({
-            "Confidence Level": ["90%", "95%", "99%"],
-            "Historical VaR (Daily)": [var_90, var_95, var_99],
-            "Expected Shortfall (Daily)": [es_90, es_95, es_99]
-        })
+    risk_metrics = pd.DataFrame({
+        "Confidence Level": ["90%", "95%", "99%"],
+        "Historical VaR (Daily)": [var_90, var_95, var_99],
+        "Expected Shortfall (Daily)": [es_90, es_95, es_99]
+    })
 
-        st.dataframe(risk_metrics.round(5), use_container_width=True)
-        st.metric("Annualised Sortino Ratio", round(sortino, 3))
+    st.dataframe(risk_metrics.round(5), use_container_width=True)
+    st.metric("Annualised Sortino Ratio", round(sortino, 3))
     np.random.seed(42)
     weights = np.random.random((5000, len(prices.columns)))
     weights = weights / weights.sum(axis=1, keepdims=True)
