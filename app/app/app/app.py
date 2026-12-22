@@ -262,7 +262,7 @@ with portfolio_tab:
 
 with ardl_tab:
     st.header("ARDL Model")
-    st.write("Original project specification: ICICI Bank is the dependent variable; Axis Bank, IDFC First Bank and Kotak Mahindra Bank are explanatory variables. Maximum lag = 5; AIC selection; constant; causal=True.")
+    st.write("Axis Bank is the dependent variable; ICICI Bank, IDFC First Bank and Kotak Mahindra Bank are explanatory variables. Maximum lag = 5; AIC selection; constant; causal=True.")
     if st.button("Run ARDL model", key="run_ardl"):
         with st.spinner("Selecting ARDL lags and estimating the model..."):
             log_prices = np.log(prices)
@@ -273,8 +273,8 @@ with ardl_tab:
                     test = adfuller(series.dropna(), autolag="AIC")
                     adf_rows.append({"Variable": col, "Series": label, "ADF Statistic": test[0], "p-value": test[1], "Lags": test[2], "Stationary at 5%": "Yes" if test[1] < 0.05 else "No"})
             adf_table = pd.DataFrame(adf_rows)
-            dependent = "ICICI Bank"
-            independent = ["Axis Bank", "IDFC First Bank", "Kotak Mahindra Bank"]
+            dependent = "Axis Bank"
+            independent = ["ICICI Bank", "IDFC First Bank", "Kotak Mahindra Bank"]
             model_data = log_prices[[dependent] + independent].dropna()
             selection = ardl_select_order(endog=model_data[dependent], maxlag=5, exog=model_data[independent], maxorder=5, trend="c", ic="aic", causal=True)
             ardl_model = selection.model
@@ -300,7 +300,7 @@ with ardl_tab:
             except Exception as exc:
                 bounds_table = pd.DataFrame({"Bounds Test": [f"Could not be calculated: {exc}"]})
             fitted = pd.Series(fit.fittedvalues)
-            actual_fitted = pd.DataFrame({"Actual ICICI Log Price": model_data[dependent].reindex(fitted.index), "Fitted ICICI Log Price": fitted}).dropna()
+            actual_fitted = pd.DataFrame({"Actual Axis Log Price": model_data[dependent].reindex(fitted.index), "Fitted Axis Log Price": fitted}).dropna()
             st.session_state["ardl_results"] = {"ADF Tests": adf_table, "Model Statistics": model_stats, "Coefficients": coeffs, "Bounds Test": bounds_table, "Diagnostics": diagnostics, "Actual vs Fitted": actual_fitted, "Residuals": residuals.to_frame("Residual")}
             st.session_state["ardl_summary"] = fit.summary().as_text()
     if "ardl_results" in st.session_state:
