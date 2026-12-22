@@ -301,7 +301,7 @@ with ardl_tab:
     if "ardl_results" in st.session_state:
         res = st.session_state["ardl_results"]
         st.subheader("Model summary")
-        st.code(st.session_state["ardl_summary"])
+        st.text(st.session_state["ardl_summary"])
         for name, table in res.items():
             st.subheader(name)
             st.dataframe(table, use_container_width=True)
