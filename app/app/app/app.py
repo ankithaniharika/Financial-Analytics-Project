@@ -286,10 +286,10 @@ with ardl_tab:
             try:
                 uecm_fit = UECM.from_ardl(ardl_model).fit()
                 bounds = uecm_fit.bounds_test(case=3)
-                crit = bounds.crit_vals
+                crit = bounds.critical_values
                 row = crit.loc[95] if 95 in crit.index else crit.loc[crit.index.astype(float).sub(95).abs().argmin()]
                 lower, upper = float(row["lower"]), float(row["upper"])
-                fstat = float(bounds.stat)
+                fstat = float(bounds.statistic)
                 conclusion = "Cointegration indicated" if fstat > upper else ("No cointegration indicated" if fstat < lower else "Inconclusive")
                 bounds_table = pd.DataFrame({"F Statistic": [fstat], "5% Lower I(0)": [lower], "5% Upper I(1)": [upper], "Conclusion": [conclusion]})
             except Exception as exc:
