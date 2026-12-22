@@ -59,6 +59,10 @@ h1, h2, h3, p, label, span {
 .stTabs button {
     color: #f1f5f9 !important;
 }
+pre, code {
+    color: #F1F5F9 !important;
+    background-color: #172033 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
